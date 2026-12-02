@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- `FluoSettings.ini`: an export of Rhino's options (display modes, aliases, shortcut keys, appearance) that can be imported to set Rhino up the Fluo way.
+- New alias `mm` runs `_Mirror`.
+- New alias `bby` runs `blocksByLayer`.
+
+### Changed
+- The `midOsnap` alias is now `md` instead of `mid`.
+
 ## [1.2.0] - 2026-11-13
 
 ### Added
