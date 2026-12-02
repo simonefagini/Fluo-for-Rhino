@@ -10,7 +10,9 @@ Written by simone fagini as part of Fluo-for-Rhino (https://github.com/simonefag
 nov 2024 in basel, GPL3.0
 """
 
-myPath = '../../rhinoAliases.txt' # Local path to file
+import os
+
+myPath = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rhinoAliases.txt') # The file next to this script
 bacPath = myPath.replace(".txt", "_bac.txt")
 
 file = open(myPath,'r')
@@ -23,12 +25,13 @@ sorted_file.writelines(content)
 sorted_file.close()
 
 
-unchecked_aliases = [line.split( )[0] for line in content]
-aliases = [al.lower() for al in unchecked_aliases]	  #lowers capital letters for consistency
+content = [line for line in content if line.strip()]	  #skips empty lines
+aliases = [line.split( )[0] for line in content]
 fragments = [line.split( )[1:] for line in content]
 commands = [" ".join(fragments[i]) for i in range(0,len(fragments))]
-sorted_aliases = [f"{alias} {command}" for alias, command in sorted(zip(aliases,commands))]
+#sorts ignoring capital letters, but keeps them as written (e.g. aliasLocal)
+sorted_aliases = [f"{alias} {command}" for alias, command in sorted(zip(aliases,commands), key=lambda pair: (pair[0].lower(), pair[0]))]
 
 sorted_file = open(myPath,'w')
-sorted_file.writelines('\n'.join(sorted_aliases))
+sorted_file.writelines('\n'.join(sorted_aliases) + '\n')
 sorted_file.close()

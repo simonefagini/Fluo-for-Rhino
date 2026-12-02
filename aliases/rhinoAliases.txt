@@ -40,13 +40,13 @@ lo '_SetLayerToObject _HighlightObjectLayers
 lp '_OneLayerOff
 m !_Move
 ma '_MatchProperties
-mma '_MatchMapping
 maf '_MergeAllCoplanarFaces
+md '_midOsnap
 me '_MoveEdge
 mf '_MoveFace
 mh '_MakeHole
-md '_midOsnap
 mm '_Mirror
+mma '_MatchMapping
 nb '_CreateUniqueBlock
 of '_Offset
 oo '_DisableOsnap _Toggle
