@@ -79,6 +79,13 @@ The [aliases](aliases/README.md) can be imported by hand from Rhino's `Tools > O
 With the plugin installed, the `urlAliasUpdate` command downloads the latest [rhinoAliases.txt](aliases/rhinoAliases.txt) from GitHub and loads it in one go. `localAliasUpdate` does the same from a `.txt` file on your computer.
 
 
+## Settings
+[FluoSettings.ini](FluoSettings.ini) is an export of Rhino's options: display modes, aliases, shortcut keys, appearance, grid, mouse and view settings.
+To use it, run `_OptionsImport` in Rhino, pick `FluoSettings.ini` and choose the sections you want.
+
+💡 **NOTE**: Importing replaces your current settings in the chosen sections. Run `_OptionsExport` first to keep a copy of your own.
+
+
 ## Useful Links
 
 - [Rhinotools](https://github.com/ejnaren/rhinotools/tree/master)  –  Ejnar Brendsdal great toolbox for Rhino (included Rhino v8 by default)
