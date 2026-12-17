@@ -89,6 +89,7 @@ To use it, run `_OptionsImport` in Rhino, pick `FluoSettings.ini` and choose the
 ## Useful Links
 
 - [Rhinotools](https://github.com/ejnaren/rhinotools/tree/master)  –  Ejnar Brendsdal great toolbox for Rhino (included Rhino v8 by default)
+- [Convert3dm](https://www.rhino3d.com/kb/rhino-convert3dm/)  –  McNeel's command-line tool to re-save a `.3dm` file in an older Rhino version, e.g. `convert3dm in.3dm out.3dm --version=60`
 - [Rhino Commands List](https://docs.mcneel.com/rhino/8/help/en-us/commandlist/command_list.htm)  –  List of all the built-in commands in Rhino 8
 - [Rhino API References](https://developer.rhino3d.com/api/)  –  Comprehensive documentations for Rhino and Grasshopper (RhinoCommon, RhinoScriptSyntax, etc.)
 - [RhinoCommon in Python](https://developer.rhino3d.com/guides/rhinopython/using-rhinocommon-from-python/)  -  HowTo use RhinoCommon inside of a Python Script
