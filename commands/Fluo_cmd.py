@@ -12,7 +12,7 @@ import rhinoscriptsyntax as rs
 #import library
 
 __commandname__ = "Fluo"
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 
 
 def Fluo():

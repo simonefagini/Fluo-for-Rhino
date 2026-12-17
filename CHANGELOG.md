@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.3.0] - 2026-12-17
 
 ### Added
 - `FluoSettings.ini`: an export of Rhino's options (display modes, aliases, shortcut keys, appearance) that can be imported to set Rhino up the Fluo way.
