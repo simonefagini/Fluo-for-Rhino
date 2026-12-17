@@ -10,6 +10,10 @@
 
 ### Changed
 - The `midOsnap` alias is now `md` instead of `mid`.
+- `objects2sublayers.py` asks for the name of a new parent layer and puts the sublayers there, instead of under the layer of a random selected object.
+
+### Fixed
+- `objects2sublayers.py`: the sublayers now get a gradient of reds, and pressing Esc or asking for a single group no longer crashes it.
 
 ## [1.2.0] - 2026-11-13
 

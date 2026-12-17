@@ -27,9 +27,9 @@ scripts/
   Tested on Rhino v7 on MacOS 14.2 and Rhino v8 on Windows 11.
 
 - ### objects2sublayers.py
-  A script to divide multiple instances of the same named block into a user-defined number of groups, organizing them into sublayers under a user-specified parent layer. <br>
+  Randomly spreads the selected objects into a number of groups, each on its own sublayer of a new parent layer that you name. <br>
   This is especially useful for subtly varying materials or colors across groups while maintaining overall block consistency. <br>
-  Tested on Rhino v7 on MacOS 14.2 and Rhino v8 on Windows 11.
+  Tested on Rhino v7 on MacOS 14.2 and Rhino v8 on Windows 11 before the December 2026 rework, not tested since.
 
 - ### initializeFluo4Rhino.rvb
   Launched at Rhino start up via idle (_options), launches **Fluo_cmd.py** to initialize the Rhino Python Engine. <br>

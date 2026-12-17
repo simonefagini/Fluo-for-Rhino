@@ -3,54 +3,71 @@
 
 """
 objects2sublayers.py
-Randomly spreads selected objects into a chosen number of new sublayers, each with its own color.
+Randomly spreads the selected objects into groups, one sublayer per group, each with its own shade of red.
+The sublayers go under a new top level layer, added at the bottom of the layer list.
+There can't be more groups than selected objects. Pressing Esc at any prompt changes nothing.
 Written by simone fagini as part of Fluo-for-Rhino (https://github.com/simonefagini/Fluo-for-Rhino/)
 April 2025 in Basel, GPL3.0
+Vibe coded with Claude Sonnet 5.5 by Anthropic
 """
 
+import random
 
 import rhinoscriptsyntax as rs
-import scriptcontext
-import random
 from System.Drawing import Color
 
-# Select objects
-ids = rs.GetObjects("Select object to distribute randomly on sublayers.",preselect=True, select=True)
-random.shuffle(ids)
 
-if not ids:
-    print("No objects were selected!")
-    exit()
-    
-# Check wheter valid selection is bigger than one
-if len(ids) < 2:
-        rs.UnselectAllObjects()
+def askParentName():
+    """Name for the new parent layer, None if cancelled."""
+    while True:
+        name = rs.GetString("Name of the new parent layer", "Variations")
+        if name is None:
+            return None
+        name = name.strip()
+        if not name or "::" in name:
+            print("Please enter a layer name without '::'.")
+        elif rs.IsLayer(name):
+            print("The layer '" + name + "' already exists, choose another name.")
+        else:
+            return name
+
+
+def objects2sublayers():
+    ids = rs.GetObjects("Select objects to distribute randomly on sublayers", preselect=True, select=True)
+    if not ids:
+        return
+    if len(ids) < 2:
         print("Please select more than one object.")
-        exit()
-        #RESTART
+        return
+
+    groups = rs.GetInteger("Number of groups", min(3, len(ids)), 1, len(ids))
+    if groups is None:
+        return
+
+    parentName = askParentName()
+    if parentName is None:
+        return
+
+    subName = rs.GetString("Name of the sublayers", "Sublayer")
+    if subName is None:
+        return
+    subName = subName.strip() or "Sublayer"
+
+    parent = rs.AddLayer(parentName)
+    layers = []
+    for x in range(groups):
+        # from light to dark red; 100.0 avoids the integer division of Python 2
+        red = int(200 - 100.0 * x / max(groups - 1, 1))
+        layers.append(rs.AddLayer(subName + str(x + 1), Color.FromArgb(255, red, 0, 0), parent=parent))
+
+    ids = list(ids)
+    random.shuffle(ids)
+    for i, item in enumerate(ids):
+        rs.ObjectLayer(item, layers[i % groups])
+
+    rs.UnselectAllObjects()
+    print("{} objects spread over {} sublayers of '{}'.".format(len(ids), groups, parentName))
 
 
-# Get user variations number
-variations = rs.GetInteger("Insert the number of sublayers:",3,1,(len(ids)))
-    
-
-subLayerName = rs.GetString("Insert the name of the sublayers:")
-if subLayerName == None: 
-    subLayerName = "Sublayer"
-
-refLayer = (rs.ObjectLayer(ids[0]))
-    
-
-for x in range(variations):
-    suffix = str("::" + subLayerName + str(x+1))
-    intensity = int(200 - (100 * (x / (variations-1))))
-    layColor = Color.FromArgb(255, intensity, 0, 0)
-    layName = refLayer + suffix
-    rs.AddLayer(name=layName, color=layColor)
-    
-    
-for i, item in enumerate(ids):
-    destinationLayer = refLayer + "::" + subLayerName + str((i % variations)+1)
-    rs.ObjectLayer(item, destinationLayer)
-    
-rs.UnselectAllObjects()
+if __name__ == "__main__":
+    objects2sublayers()
