@@ -70,6 +70,10 @@ To add the full bundle to your Mac OS environment, place the unzipped folder in:
 
 💡 **NOTE**: If you already have an older bundle version, replace the existing folder with the new one.
 
+### Loading Fluo at start-up
+On Windows, [initializeFluo4Rhino.rvb](scripts/initializeFluo4Rhino.rvb) can run `Fluo` every time Rhino starts.
+Alternatively, without any script, add `Fluo` in Rhino's options under `General`, in the list `Run these commands every time Rhino starts`.
+
 ### Creating a new bundle
 If you want to make your own plug-in or bundle of commands, follow the steps in the official [guide](https://developer.rhino3d.com/en/guides/rhinopython/7/creating-rhino-commands-using-python/).
 
