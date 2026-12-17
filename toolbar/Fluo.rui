@@ -19,7 +19,9 @@
       </tool_bar_item>
       <tool_bar_item guid="9781f7dc-78af-5b0c-a9b4-7b254c7cd792">
         <left_macro_id>aa959f4c-2c80-59a4-a3b7-54d44b47359b</left_macro_id>
-        <right_macro_id>3145d693-079a-5c20-b632-2c1caa725a0c</right_macro_id>
+      </tool_bar_item>
+      <tool_bar_item guid="1b8856e4-2de7-5906-a0f7-d832ace12bb6">
+        <left_macro_id>3145d693-079a-5c20-b632-2c1caa725a0c</left_macro_id>
       </tool_bar_item>
       <tool_bar_item guid="6247e8d9-09b0-5921-97a9-621babab367c" button_style="spacer" />
       <tool_bar_item guid="8b587e2c-688d-5e24-b307-79166cfe4d22">

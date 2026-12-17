@@ -36,7 +36,8 @@ GROUPS = [
         ("axo", "deaxo"),
         ("namedViewPerspective", "restoreView"),
         ("toggleClip", None),
-        ("centerOsnap", "midOsnap"),
+        ("centerOsnap", None),
+        ("midOsnap", None),
     ]),
     ("Transform", "#F97316", [
         ("moveVertical", "copyVertical"),
