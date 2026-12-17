@@ -8,7 +8,7 @@ The sublayers go under a new top level layer, added at the bottom of the layer l
 There can't be more groups than selected objects. Pressing Esc at any prompt changes nothing.
 Written by simone fagini as part of Fluo-for-Rhino (https://github.com/simonefagini/Fluo-for-Rhino/)
 April 2025 in Basel, GPL3.0
-Vibe coded with Claude Sonnet 5.5 by Anthropic
+Reworked with Claude Sonnet 5.5 by Anthropic, December 2026
 """
 
 import random
