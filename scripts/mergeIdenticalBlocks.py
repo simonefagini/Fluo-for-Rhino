@@ -13,7 +13,7 @@ Optionally also merges definitions that are mirrored copies of each other.
 Skips reference and linked blocks. Prints a report and asks before changing anything.
 Written by simone fagini as part of Fluo-for-Rhino (https://github.com/simonefagini/Fluo-for-Rhino/)
 Originally written in January 2026
-Reworked with Claude by Anthropic November 2026, GPL3.0
+Reworked and vibe coded with Claude by Anthropic November 2026, GPL3.0
 """
 
 import hashlib

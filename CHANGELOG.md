@@ -6,6 +6,7 @@
 - `FluoSettings.ini`: an export of Rhino's options (display modes, aliases, shortcut keys, appearance) that can be imported to set Rhino up the Fluo way.
 - New alias `mm` runs `_Mirror`.
 - New alias `bby` runs `blocksByLayer`.
+- `mergeIdenticalBlocks.py` script: finds block definitions with the same content, within a tolerance you set, and merges them into one, re-pointing every instance. It can also merge mirrored copies, and asks before changing anything.
 
 ### Changed
 - The `midOsnap` alias is now `md` instead of `mid`.
