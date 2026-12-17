@@ -44,7 +44,8 @@ scripts/
   Tested on Rhino v7 on MacOS 14.2 and Rhino v8 on Windows 11.
 
 - ### mergeIdenticalBlocks.py
-  Finds block definitions with the same content and merges them into one, re-pointing every instance, including nested ones. A tolerance sets how far two blocks may differ, and mirrored copies can be merged too. Skips reference and linked blocks, and prints a report and asks before changing anything.
+  Finds block definitions with the same content and merges them into one, re-pointing every instance, including nested ones. A tolerance sets how far two blocks may differ, and mirrored copies can be merged too. Skips reference and linked blocks, and prints a report and asks before changing anything. <br>
+  Tested on Rhino v7 on MacOS 14.2 and Rhino v8 on Windows 11.
 
 - ### hashBlockNames.py
   Renames all editable block definitions with randomly generated unique hashes. Skips reference blocks and updates all matching definitions in place. <br>
@@ -78,7 +79,6 @@ See also the [Rhino alias documentation](https://docs.mcneel.com/rhino/8/help/en
 | Command Name                    | Status                       |
 | ------------------------------- | ---------------------------- |
 | `layerMatchProperties.py`           | :test_tube: Needs Testing  |
-| `objects2sublayers.py`           | 🐞 Debugging  |
 
 
 ## Useful Links
