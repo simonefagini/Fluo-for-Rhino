@@ -74,13 +74,6 @@ See also the [Rhino alias documentation](https://docs.mcneel.com/rhino/8/help/en
 
 
 
-## Work in Progress
-
-| Command Name                    | Status                       |
-| ------------------------------- | ---------------------------- |
-| `layerMatchProperties.py`           | :test_tube: Needs Testing  |
-
-
 ## Useful Links
 - [How to Use Scripts and Plugins](https://www.rhino3d.com/docs/guides/scripts-plugins/how-to-use/)  -  How to use scripts and plugin in Rhino
 - [Rhino Developer Page](https://developer.rhino3d.com/)  - Comprehensive list of Rhino for Developer Resources
